@@ -1,4 +1,4 @@
-name: Build Python Learning APK
+name: Build Python Study APK
 
 on:
   push:
@@ -26,15 +26,15 @@ jobs:
       - name: Build Capacitor Android Project
         run: |
           mkdir www
-          cp -r ПАПКА_С_ФАЙЛАМИ/* www/
+          cp -r python-kompakt/* www/
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Python Study" "org.stepan.pythonstudy" --web-dir www
+          npx cap init "Python 26/27" "org.stepan.python2627" --web-dir www
           npx cap add android
           cd android && chmod +x gradlew && ./gradlew assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: PythonStudy-apk
+          name: Python2627-apk
           path: android/app/build/outputs/apk/debug/*.apk
