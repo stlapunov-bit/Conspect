@@ -1,0 +1,40 @@
+name: Build Python Learning APK
+
+on:
+  push:
+    branches: [ "main", "master" ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Build Capacitor Android Project
+        run: |
+          mkdir www
+          cp -r ПАПКА_С_ФАЙЛАМИ/* www/
+          npm init -y
+          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npx cap init "Python Study" "org.stepan.pythonstudy" --web-dir www
+          npx cap add android
+          cd android && chmod +x gradlew && ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: PythonStudy-apk
+          path: android/app/build/outputs/apk/debug/*.apk
